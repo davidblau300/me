@@ -23,7 +23,7 @@ export function saveEvents(storage: Storage, list: EventList): boolean {
   return writeBestEffort(storage, CALENDAR_KEY, JSON.stringify(stored));
 }
 
-function parseEvents(value: unknown): EventList | null {
+export function parseEvents(value: unknown): EventList | null {
   if (!isRecord(value) || value.version !== CALENDAR_SCHEMA_VERSION || !Array.isArray(value.events)) return null;
   return value.events.every(isEvent) ? { events: value.events } : null;
 }

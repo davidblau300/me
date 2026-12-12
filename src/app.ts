@@ -13,6 +13,7 @@ import { PREFS_KEY, loadPrefs } from './storage/prefsStore';
 import { CAST_ART } from './ui/castArt';
 import { mountTasks } from './screens/tasks';
 import { mountWeather } from './screens/weather';
+import { mountWeek } from './screens/week';
 
 // A private link "…/me/#schedule=<payload>" carries her timetable; fragments never reach any server.
 const SCHEDULE_IMPORT_PREFIX = '#schedule=';
@@ -36,6 +37,7 @@ export function startApp(root: HTMLElement, deps: AppDeps): Mounted {
     if (route === 'calendar') return mountCalendar(root, deps, goBack);
     if (route === 'weather') return mountWeather(root, deps, goBack);
     if (route === 'schedule') return mountSchedule(root, deps, goBack);
+    if (route === 'week') return mountWeek(root, deps, goBack);
     if (route === 'design') return mountDesign(root, deps, goBack);
     if (route === 'recipes') return mountRecipes(root, deps, goBack);
     return mountPicker(root, open, CAST_ART[loadPrefs(deps.storage).cast]);

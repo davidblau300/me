@@ -7,7 +7,7 @@ import {
   SADNESS_SVG, SNOW_WHITE_SVG, TIGGER_SVG,
   BOW_TIE_FAB_SVG, BRAINY_SMURF_SVG, CHEF_SMURF_SVG, GIFT_FAB_SVG, GINGHAM_BOW_SVG, HEART_BOW_SVG, HEFTY_SMURF_SVG,
   MUSHROOM_FAB_SVG, PAINTER_SMURF_SVG, PAPA_SMURF_SVG, POLKA_BOW_SVG, RAINBOW_BOW_SVG, SMURFBERRY_FAB_SVG, SMURFETTE_SVG,
-  STAR_BOW_SVG, STRIPE_BOW_SVG,
+  STAR_BOW_SVG, STRIPE_BOW_SVG, WEEK_SVG,
 } from './art';
 
 export interface CastArt {
@@ -34,7 +34,7 @@ const ANIMALS: CastArt = {
   scheduleMascot: MINNIE_SVG,
   designMascot: DAISY_SVG,
   recipesMascot: PLUTO_SVG,
-  picker: { tasks: MOUSE_HEAD_SVG, calendar: DUCK_SVG, weather: GOOFY_SVG, schedule: MINNIE_SVG, design: DAISY_SVG, recipes: PLUTO_SVG },
+  picker: { tasks: MOUSE_HEAD_SVG, calendar: DUCK_SVG, weather: GOOFY_SVG, schedule: MINNIE_SVG, week: WEEK_SVG, design: DAISY_SVG, recipes: PLUTO_SVG },
 };
 
 const PRINCESSES: CastArt = {
@@ -47,7 +47,7 @@ const PRINCESSES: CastArt = {
   scheduleMascot: BELLE_SVG,
   designMascot: AURORA_SVG,
   recipesMascot: RAPUNZEL_SVG,
-  picker: { tasks: SNOW_WHITE_SVG, calendar: CINDERELLA_SVG, weather: MERMAID_SVG, schedule: BELLE_SVG, design: AURORA_SVG, recipes: RAPUNZEL_SVG },
+  picker: { tasks: SNOW_WHITE_SVG, calendar: CINDERELLA_SVG, weather: MERMAID_SVG, schedule: BELLE_SVG, week: WEEK_SVG, design: AURORA_SVG, recipes: RAPUNZEL_SVG },
 };
 
 const EMOTIONS: CastArt = {
@@ -60,7 +60,7 @@ const EMOTIONS: CastArt = {
   scheduleMascot: ANGER_SVG,
   designMascot: ENVY_SVG,
   recipesMascot: DISGUST_SVG,
-  picker: { tasks: JOY_SVG, calendar: FEAR_SVG, weather: SADNESS_SVG, schedule: ANGER_SVG, design: ENVY_SVG, recipes: DISGUST_SVG },
+  picker: { tasks: JOY_SVG, calendar: FEAR_SVG, weather: SADNESS_SVG, schedule: ANGER_SVG, week: WEEK_SVG, design: ENVY_SVG, recipes: DISGUST_SVG },
 };
 
 const POOH: CastArt = {
@@ -73,7 +73,7 @@ const POOH: CastArt = {
   scheduleMascot: OWL_SVG,
   designMascot: TIGGER_SVG,
   recipesMascot: RABBIT_SVG,
-  picker: { tasks: POOH_SVG, calendar: PIGLET_SVG, weather: EEYORE_SVG, schedule: OWL_SVG, design: TIGGER_SVG, recipes: RABBIT_SVG },
+  picker: { tasks: POOH_SVG, calendar: PIGLET_SVG, weather: EEYORE_SVG, schedule: OWL_SVG, week: WEEK_SVG, design: TIGGER_SVG, recipes: RABBIT_SVG },
 };
 
 const SMURFS: CastArt = {
@@ -88,7 +88,7 @@ const SMURFS: CastArt = {
   recipesMascot: CHEF_SMURF_SVG,
   picker: {
     tasks: SMURFETTE_SVG, calendar: PAPA_SMURF_SVG, weather: HEFTY_SMURF_SVG,
-    schedule: BRAINY_SMURF_SVG, design: PAINTER_SMURF_SVG, recipes: CHEF_SMURF_SVG,
+    schedule: BRAINY_SMURF_SVG, week: WEEK_SVG, design: PAINTER_SMURF_SVG, recipes: CHEF_SMURF_SVG,
   },
 };
 
@@ -104,7 +104,7 @@ const BOWTIES: CastArt = {
   recipesMascot: HEART_BOW_SVG,
   picker: {
     tasks: POLKA_BOW_SVG, calendar: STAR_BOW_SVG, weather: STRIPE_BOW_SVG,
-    schedule: GINGHAM_BOW_SVG, design: RAINBOW_BOW_SVG, recipes: HEART_BOW_SVG,
+    schedule: GINGHAM_BOW_SVG, week: WEEK_SVG, design: RAINBOW_BOW_SVG, recipes: HEART_BOW_SVG,
   },
 };
 

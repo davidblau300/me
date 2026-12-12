@@ -44,6 +44,7 @@ describe('startApp routing', () => {
     expect(root.querySelector('[data-route="calendar"]')).not.toBeNull();
     expect(root.querySelector('[data-route="weather"]')).not.toBeNull();
     expect(root.querySelector('[data-route="schedule"]')).not.toBeNull();
+    expect(root.querySelector('[data-route="week"]')).not.toBeNull();
     expect(root.querySelector('[data-route="design"]')).not.toBeNull();
     expect(root.querySelector('[data-route="recipes"]')).not.toBeNull();
   });
@@ -114,6 +115,14 @@ describe('startApp routing', () => {
     history.replaceState(null, '', '/#calendar');
     start();
     expect(screenName()).toBe('calendar');
+  });
+
+  it('opens my week from the picker', () => {
+    start();
+    root.querySelector<HTMLButtonElement>('[data-route="week"]')!.click();
+
+    expect(screenName()).toBe('week');
+    expect(location.hash).toBe('#week');
   });
 
   it('falls back to the picker for an unknown hash', () => {

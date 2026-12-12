@@ -562,3 +562,19 @@ export const GIFT_FAB_SVG = '<svg class="gift" viewBox="0 0 92 82" aria-hidden="
   + '<path d="M46 24 L28 8 Q20 14 26 22 Z M46 24 L64 8 Q72 14 66 22 Z" fill="#ffd84d" stroke="#d4ad1c" stroke-width="2" stroke-linejoin="round"/>'
   + '<rect x="41" y="20" width="10" height="58" fill="#ffd84d"/><circle cx="46" cy="57" r="15" fill="#55288f"/>'
   + '<path d="M46 46 V68 M35 57 H57" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>';
+
+// Original weekly-planner page: seven coloured day rows under two binder rings (shared by every style).
+export const WEEK_SVG = `<svg class="week-planner" viewBox="0 0 64 64" aria-hidden="true">
+<rect x="9" y="8" width="46" height="52" rx="7" fill="#fff" stroke="#111" stroke-width="2.4"/>
+<rect x="9" y="8" width="46" height="11" rx="7" fill="#e8318a" stroke="#111" stroke-width="2.4"/>
+<rect x="20" y="3" width="5" height="11" rx="2.5" fill="#fff" stroke="#111" stroke-width="2"/>
+<rect x="39" y="3" width="5" height="11" rx="2.5" fill="#fff" stroke="#111" stroke-width="2"/>
+<g stroke-linecap="round" stroke-width="3.6">
+<line x1="16" y1="25" x2="48" y2="25" stroke="#ffcc00"/>
+<line x1="16" y1="30.5" x2="40" y2="30.5" stroke="#a875ff"/>
+<line x1="16" y1="36" x2="46" y2="36" stroke="#3fb3f2"/>
+<line x1="16" y1="41.5" x2="36" y2="41.5" stroke="#ff5c8a"/>
+<line x1="16" y1="47" x2="44" y2="47" stroke="#3ccf7a"/>
+<line x1="16" y1="52.5" x2="30" y2="52.5" stroke="#f47b20"/>
+</g>
+</svg>`;

@@ -1,3 +1,4 @@
+import { WEEK_SVG } from './art';
 import { CAST_ART } from './castArt';
 
 describe('cast art', () => {
@@ -10,7 +11,7 @@ describe('cast art', () => {
   it('gives each screen its princess character', () => {
     const { picker, chipMascot, calendarMascot, weatherMascot, scheduleMascot, designMascot, recipesMascot } = CAST_ART.princesses;
 
-    expect(picker).toEqual({ tasks: chipMascot, calendar: calendarMascot, weather: weatherMascot, schedule: scheduleMascot, design: designMascot, recipes: recipesMascot });
+    expect(picker).toEqual({ tasks: chipMascot, calendar: calendarMascot, weather: weatherMascot, schedule: scheduleMascot, week: WEEK_SVG, design: designMascot, recipes: recipesMascot });
     expect(chipMascot).toContain('class="snow-white"');
     expect(calendarMascot).toContain('class="cinderella"');
     expect(weatherMascot).toContain('class="mermaid"');
@@ -22,7 +23,7 @@ describe('cast art', () => {
   it('gives each screen its emotion character', () => {
     const { picker, chipMascot, calendarMascot, weatherMascot, scheduleMascot, designMascot, recipesMascot, logoDecor } = CAST_ART.emotions;
 
-    expect(picker).toEqual({ tasks: chipMascot, calendar: calendarMascot, weather: weatherMascot, schedule: scheduleMascot, design: designMascot, recipes: recipesMascot });
+    expect(picker).toEqual({ tasks: chipMascot, calendar: calendarMascot, weather: weatherMascot, schedule: scheduleMascot, week: WEEK_SVG, design: designMascot, recipes: recipesMascot });
     expect(chipMascot).toContain('class="joy"');
     expect(calendarMascot).toContain('class="fear"');
     expect(weatherMascot).toContain('class="sadness"');
@@ -35,7 +36,7 @@ describe('cast art', () => {
   it('gives each screen its Hundred Acre Wood character', () => {
     const { picker, chipMascot, calendarMascot, weatherMascot, scheduleMascot, designMascot, recipesMascot, logoDecor } = CAST_ART.pooh;
 
-    expect(picker).toEqual({ tasks: chipMascot, calendar: calendarMascot, weather: weatherMascot, schedule: scheduleMascot, design: designMascot, recipes: recipesMascot });
+    expect(picker).toEqual({ tasks: chipMascot, calendar: calendarMascot, weather: weatherMascot, schedule: scheduleMascot, week: WEEK_SVG, design: designMascot, recipes: recipesMascot });
     expect(chipMascot).toContain('class="pooh"');
     expect(calendarMascot).toContain('class="piglet"');
     expect(weatherMascot).toContain('class="eeyore"');
@@ -48,7 +49,7 @@ describe('cast art', () => {
   it('gives each screen its Smurf', () => {
     const { picker, chipMascot, calendarMascot, weatherMascot, scheduleMascot, designMascot, recipesMascot, logoDecor } = CAST_ART.smurfs;
 
-    expect(picker).toEqual({ tasks: chipMascot, calendar: calendarMascot, weather: weatherMascot, schedule: scheduleMascot, design: designMascot, recipes: recipesMascot });
+    expect(picker).toEqual({ tasks: chipMascot, calendar: calendarMascot, weather: weatherMascot, schedule: scheduleMascot, week: WEEK_SVG, design: designMascot, recipes: recipesMascot });
     expect(chipMascot).toContain('class="smurfette"');
     expect(calendarMascot).toContain('class="papa-smurf"');
     expect(weatherMascot).toContain('class="hefty-smurf"');
@@ -61,7 +62,7 @@ describe('cast art', () => {
   it("gives each screen its own bow tie, with no characters", () => {
     const { picker, chipMascot, calendarMascot, weatherMascot, scheduleMascot, designMascot, recipesMascot, logoDecor } = CAST_ART.bowties;
 
-    expect(picker).toEqual({ tasks: chipMascot, calendar: calendarMascot, weather: weatherMascot, schedule: scheduleMascot, design: designMascot, recipes: recipesMascot });
+    expect(picker).toEqual({ tasks: chipMascot, calendar: calendarMascot, weather: weatherMascot, schedule: scheduleMascot, week: WEEK_SVG, design: designMascot, recipes: recipesMascot });
     expect(chipMascot).toContain('class="bow-polka"');
     expect(calendarMascot).toContain('class="bow-stars"');
     expect(weatherMascot).toContain('class="bow-stripes"');
