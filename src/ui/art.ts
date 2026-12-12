@@ -563,72 +563,90 @@ export const GIFT_FAB_SVG = '<svg class="gift" viewBox="0 0 92 82" aria-hidden="
   + '<rect x="41" y="20" width="10" height="58" fill="#ffd84d"/><circle cx="46" cy="57" r="15" fill="#55288f"/>'
   + '<path d="M46 46 V68 M35 57 H57" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>';
 
-interface PlannerLook {
-  page: string;
-  edge: string;
-  header: string;
-  rows: readonly string[];
-  /** Drawn before the page (peeks out from behind it). */
-  behind?: string;
-  /** Drawn over the top of the page. */
-  topper?: string;
-}
+// ── "My week" characters: one more friend per style, drawn like the rest of that style ──
 
-const PLANNER_ROW_LENGTHS = [32, 24, 30, 20, 28, 14];
+// Original chipmunk mascot (Chip-inspired colors only, no Disney artwork).
+export const CHIPMUNK_SVG = woodFriend('chipmunk',
+  '<path d="M47 66 Q62 58 59 40 Q57 29 49 30 Q55 41 51 51 Q48 58 44 61 Z" fill="#8a4a1e" stroke="#5a2a0c" stroke-width="1"/>'
+  + '<path d="M12 72 Q14 56 32 55 Q50 56 52 72 Z" fill="#b5652b"/><ellipse cx="32" cy="67" rx="9" ry="6.5" fill="#f3d6a8"/>'
+  + '<circle cx="17" cy="19" r="6.5" fill="#9b5524" stroke="#6b3412" stroke-width="1"/><circle cx="47" cy="19" r="6.5" fill="#9b5524" stroke="#6b3412" stroke-width="1"/>'
+  + '<circle cx="17" cy="19" r="3.2" fill="#f3b08a"/><circle cx="47" cy="19" r="3.2" fill="#f3b08a"/>'
+  + '<ellipse cx="32" cy="35" rx="18" ry="17" fill="#b5652b" stroke="#6b3412" stroke-width="1.2"/>'
+  + '<path d="M32 18.5 Q29.5 23 31 28 L33 28 Q34.5 23 32 18.5 Z" fill="#5a2a0c"/>'
+  + '<ellipse cx="32" cy="43" rx="12" ry="8.5" fill="#f3d6a8"/>'
+  + '<ellipse cx="25.5" cy="32" rx="3.8" ry="4.8" fill="#fff"/><ellipse cx="38.5" cy="32" rx="3.8" ry="4.8" fill="#fff"/>'
+  + '<circle cx="26.2" cy="33" r="2.3" fill="#1b1b1b"/><circle cx="37.8" cy="33" r="2.3" fill="#1b1b1b"/>'
+  + '<circle cx="27" cy="32" r=".8" fill="#fff"/><circle cx="38.6" cy="32" r=".8" fill="#fff"/>'
+  + '<ellipse cx="32" cy="39.5" rx="3.4" ry="2.4" fill="#1b1b1b"/><ellipse cx="31" cy="38.8" rx="1.1" ry=".6" fill="#fff" opacity=".6"/>'
+  + '<path d="M26 44.5 Q32 49 38 44.5" fill="none" stroke="#6b3412" stroke-width="1.5" stroke-linecap="round"/>'
+  + '<rect x="29.7" y="46" width="2.3" height="3.6" rx=".6" fill="#fff" stroke="#c9b89a" stroke-width=".5"/>'
+  + '<rect x="32" y="46" width="2.3" height="3.6" rx=".6" fill="#fff" stroke="#c9b89a" stroke-width=".5"/>'
+  + '<ellipse cx="21" cy="41" rx="2.4" ry="1.5" fill="#f08a5a" opacity=".55"/><ellipse cx="43" cy="41" rx="2.4" ry="1.5" fill="#f08a5a" opacity=".55"/>');
 
-// Original weekly-planner page: six coloured day rows under two binder rings, dressed in each style's motif.
-function weekPlanner(className: string, look: PlannerLook): string {
-  const rows = look.rows.map((color, index) => {
-    const y = 33 + index * 4.8;
-    return `<line x1="16" y1="${y}" x2="${16 + PLANNER_ROW_LENGTHS[index]}" y2="${y}" stroke="${color}"/>`;
+// Original ice-princess portrait (platinum braid and icy blue only; no Disney artwork).
+export const ICE_PRINCESS_SVG = princess('ice-princess',
+  '<path d="M13 36 Q11 13 32 11 Q53 13 51 36 Q50 44 46 48 L18 48 Q14 44 13 36 Z" fill="#f1e6c2"/>',
+  '<path d="M8 72 Q10 57 32 56 Q54 57 56 72 Z" fill="#8fd0f2"/>'
+    + '<path d="M8 72 Q10 57 20 56 L24 72 Z M56 72 Q54 57 44 56 L40 72 Z" fill="#d8f1fc" opacity=".85"/>'
+    + '<path d="M20 56 Q32 64 44 56 Z" fill="#f9dcc4"/>'
+    + '<g fill="#fff"><circle cx="16" cy="66" r="1"/><circle cx="26" cy="69" r=".9"/><circle cx="36" cy="67" r="1"/><circle cx="48" cy="69" r=".9"/></g>',
+  '<path d="M17 31 Q15 14 32 12 Q49 14 47 28 Q42 18 33 19 Q24 20 17 31 Z" fill="#f1e6c2" stroke="#d9c88f" stroke-width=".8"/>'
+    + '<path d="M24 16 Q31 13 40 15" fill="none" stroke="#fffaf0" stroke-width="1.6" stroke-linecap="round"/>'
+    + '<g fill="#f1e6c2" stroke="#d9c88f" stroke-width=".8"><ellipse cx="48" cy="43" rx="4" ry="5"/><ellipse cx="47.5" cy="51" rx="3.8" ry="4.8"/>'
+    + '<ellipse cx="46.5" cy="59" rx="3.4" ry="4.4"/><ellipse cx="45.5" cy="66" rx="3" ry="3.8"/></g>'
+    + '<g stroke="#5fb4e8" stroke-width="1.5" stroke-linecap="round"><path d="M10 5 V19 M3.9 8.5 L16.1 15.5 M3.9 15.5 L16.1 8.5"/></g>');
+
+// Original anxious-emotion cartoon (Inside Out 2-inspired colors only; no Pixar artwork).
+export const ANXIETY_SVG = emotion('anxiety',
+  '<path d="M10 72 Q12 57 32 56 Q52 57 54 72 Z" fill="#4f8a84"/><path d="M24 57 Q32 61 40 57" fill="none" stroke="#2f5f5a" stroke-width="1.6"/>'
+  + '<rect x="28" y="48" width="8" height="9" fill="#f7a25e"/>'
+  + '<g fill="#b8501a"><circle cx="18" cy="25" r="8"/><circle cx="25" cy="16" r="8"/><circle cx="32" cy="12" r="7.5"/><circle cx="39" cy="16" r="8"/>'
+  + '<circle cx="46" cy="25" r="8"/><circle cx="49" cy="35" r="6.5"/><circle cx="15" cy="35" r="6.5"/></g>'
+  + '<path d="M20 12 L15 4 M44 12 L50 5 M32 6 L31 -1 M12 28 L4 26 M52 28 L60 25" stroke="#b8501a" stroke-width="2.6" stroke-linecap="round"/>'
+  + '<ellipse cx="32" cy="37" rx="15" ry="15.5" fill="#f7a25e" stroke="#d9772a" stroke-width="1.2"/>'
+  + '<path d="M18 30 Q22 22 30 24 Q34 20 40 23 Q46 24 46 31 Q40 26 32 27 Q24 26 18 30 Z" fill="#b8501a"/>'
+  + '<ellipse cx="25.5" cy="35" rx="5.4" ry="6.2" fill="#fff"/><ellipse cx="38.5" cy="35" rx="5.4" ry="6.2" fill="#fff"/>'
+  + '<circle cx="25.5" cy="35.5" r="2.2" fill="#2f6f4f"/><circle cx="38.5" cy="35.5" r="2.2" fill="#2f6f4f"/>'
+  + '<circle cx="25.5" cy="35.5" r="1" fill="#10201a"/><circle cx="38.5" cy="35.5" r="1" fill="#10201a"/>'
+  + '<path d="M19 28.5 Q24 26 29.5 29.5 M34.5 29.5 Q40 26 45 28.5" fill="none" stroke="#7a2a0a" stroke-width="1.8" stroke-linecap="round"/>'
+  + '<path d="M22 44 Q32 51 42 44 Q32 47 22 44 Z" fill="#fff" stroke="#7a2a0a" stroke-width="1.4" stroke-linejoin="round"/>'
+  + '<path d="M27 45.6 V48 M32 46.6 V49.6 M37 45.6 V48" stroke="#c9b9a8" stroke-width=".8"/>'
+  + '<path d="M48 40 Q50.5 44 48 46.5 Q45.5 44 48 40 Z" fill="#cfe7ff" stroke="#7fb0ec" stroke-width=".8"/>');
+
+// Original little-kangaroo cartoon (inspired by Roo in the Pooh stories; no Disney artwork).
+export const ROO_SVG = woodFriend('roo',
+  '<path d="M14 72 Q16 57 32 56 Q48 57 50 72 Z" fill="#5a8fd6"/><path d="M25 57 Q32 61 39 57" fill="none" stroke="#3d6fb3" stroke-width="1.6"/>'
+  + '<ellipse cx="21" cy="16" rx="5.2" ry="11" transform="rotate(-18 21 16)" fill="#c9965a" stroke="#8a5f2e" stroke-width="1"/>'
+  + '<ellipse cx="43" cy="16" rx="5.2" ry="11" transform="rotate(18 43 16)" fill="#c9965a" stroke="#8a5f2e" stroke-width="1"/>'
+  + '<ellipse cx="21" cy="17" rx="2.4" ry="7.5" transform="rotate(-18 21 17)" fill="#f0c9a0"/><ellipse cx="43" cy="17" rx="2.4" ry="7.5" transform="rotate(18 43 17)" fill="#f0c9a0"/>'
+  + '<ellipse cx="32" cy="38" rx="15" ry="15" fill="#c9965a" stroke="#8a5f2e" stroke-width="1.2"/>'
+  + '<path d="M29.5 24 Q30.5 18 34.5 20 Q33 22.5 32.5 24.5 Z" fill="#a8743e"/>'
+  + '<ellipse cx="32" cy="45" rx="9.5" ry="6.5" fill="#f0d6b0"/>'
+  + '<ellipse cx="26.5" cy="35" rx="2.4" ry="3.1" fill="#2a1a08"/><ellipse cx="37.5" cy="35" rx="2.4" ry="3.1" fill="#2a1a08"/>'
+  + '<circle cx="27.3" cy="34" r=".9" fill="#fff"/><circle cx="38.3" cy="34" r=".9" fill="#fff"/>'
+  + '<ellipse cx="32" cy="41.5" rx="3" ry="2.1" fill="#3a2208"/>'
+  + '<path d="M28 46.5 Q32 50 36 46.5" fill="none" stroke="#6b4318" stroke-width="1.5" stroke-linecap="round"/>'
+  + '<ellipse cx="21.5" cy="42" rx="2.4" ry="1.5" fill="#f08a7a" opacity=".55"/><ellipse cx="42.5" cy="42" rx="2.4" ry="1.5" fill="#f08a7a" opacity=".55"/>');
+
+export const HANDY_SMURF_SVG = smurf('handy-smurf', {
+  shoulders: `<path d="M14 72 Q16 57 32 56 Q48 57 50 72 Z" fill="${SMURF_SKIN}" stroke="${SMURF_EDGE}" stroke-width="1"/>`
+    + '<path d="M21 72 L21 61 L43 61 L43 72 Z" fill="#fff" stroke="#c9d3dd" stroke-width="1"/>'
+    + '<path d="M21 61.5 L18.5 57 M43 61.5 L45.5 57" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>'
+    + '<circle cx="25" cy="64" r="1.3" fill="#2f7fbf"/><circle cx="39" cy="64" r="1.3" fill="#2f7fbf"/>'
+    + '<rect x="28" y="65" width="8" height="5" rx="1" fill="none" stroke="#c9d3dd" stroke-width="1"/>',
+  hat: smurfCap('#fff', '#c9d3dd'),
+  front: '<path d="M44 30 L56 44" stroke="#ffcf3d" stroke-width="3.4" stroke-linecap="butt"/>'
+    + '<path d="M54.8 45.4 L57.2 42.6 L59.5 47.6 Z" fill="#f2d2a0" stroke="#c9a46a" stroke-width=".6"/><path d="M59 46.4 L59.5 47.6 L58.3 47.1 Z" fill="#333"/>'
+    + '<path d="M43.2 30.9 L44.8 29.1" stroke="#f08aa0" stroke-width="3.4"/>',
+});
+
+function flower(cx: number, cy: number): string {
+  const petals = Array.from({ length: 5 }, (_, k) => {
+    const angle = Math.PI * 2 / 5 * k - Math.PI / 2;
+    return `<circle cx="${(cx + 2.4 * Math.cos(angle)).toFixed(1)}" cy="${(cy + 2.4 * Math.sin(angle)).toFixed(1)}" r="1.9" fill="#fff"/>`;
   }).join('');
-  return `<svg class="week-planner ${className}" viewBox="0 0 64 64" aria-hidden="true">${look.behind ?? ''}`
-    + `<rect x="9" y="16" width="46" height="46" rx="7" fill="${look.page}"/>`
-    + `<path d="M9 23 Q9 16 16 16 H48 Q55 16 55 23 V27 H9 Z" fill="${look.header}"/>`
-    + `<rect x="9" y="16" width="46" height="46" rx="7" fill="none" stroke="${look.edge}" stroke-width="2.4"/>`
-    + `<line x1="9" y1="27" x2="55" y2="27" stroke="${look.edge}" stroke-width="2"/>`
-    + `<rect x="20" y="11" width="5" height="11" rx="2.5" fill="#fff" stroke="${look.edge}" stroke-width="2"/>`
-    + `<rect x="39" y="11" width="5" height="11" rx="2.5" fill="#fff" stroke="${look.edge}" stroke-width="2"/>`
-    + `<g stroke-linecap="round" stroke-width="3.4">${rows}</g>${look.topper ?? ''}</svg>`;
+  return `${petals}<circle cx="${cx}" cy="${cy}" r="1.4" fill="#f08a24"/>`;
 }
 
-export const WEEK_EARS_SVG = weekPlanner('week-ears', {
-  page: '#fff', edge: '#111', header: '#e3191b',
-  rows: ['#ffcc00', '#e3191b', '#111', '#ffcc00', '#e3191b', '#111'],
-  behind: '<circle cx="12" cy="14" r="10" fill="#111"/><circle cx="52" cy="14" r="10" fill="#111"/>',
-});
-
-export const WEEK_CROWN_SVG = weekPlanner('week-crown', {
-  page: '#fff8e6', edge: '#2b4aa0', header: '#6fa8dc',
-  rows: ['#f4a6c8', '#f2c14e', '#8a5cd6', '#6fa8dc', '#d62828', '#0b7a75'],
-  topper: '<g transform="translate(14 -4) scale(.9)"><path d="M3 23 L6 6 L14 14 L20 3 L26 14 L34 6 L37 23 Z" fill="#f5c242" stroke="#b8860b" stroke-width="1.6" stroke-linejoin="round"/>'
-    + '<circle cx="20" cy="17" r="2.4" fill="#d62828"/><circle cx="11" cy="18" r="1.7" fill="#2b4aa0"/><circle cx="29" cy="18" r="1.7" fill="#2b4aa0"/></g>',
-});
-
-export const WEEK_ORBS_SVG = weekPlanner('week-orbs', {
-  page: '#fff', edge: '#2b2b52', header: '#2b2b52',
-  rows: ['#ffd52e', '#4f8ce0', '#e8431f', '#9b6ad1', '#6bc24a', '#4f8ce0'],
-  topper: ([['#ffd52e', 12], ['#4f8ce0', 22], ['#e8431f', 32], ['#9b6ad1', 42], ['#6bc24a', 52]] as const)
-    .map(([color, cx]) => `<circle cx="${cx}" cy="8" r="5" fill="${color}" stroke="#2b2b52" stroke-width=".8"/><circle cx="${cx - 1.7}" cy="6.3" r="1.5" fill="#fff" opacity=".75"/>`).join(''),
-});
-
-export const WEEK_HONEY_SVG = weekPlanner('week-honey', {
-  page: '#fff6dc', edge: '#8a5216', header: '#f5b82e',
-  rows: ['#c8102e', '#c97d2a', '#8cbf5a', '#f08aa8', '#f5b82e', '#5a6788'],
-  topper: '<path d="M14 27 Q14 31 16 31 Q18 31 18 27 Z M30 27 Q30 33 32.5 33 Q35 33 35 27 Z M45 27 Q45 30 47 30 Q49 30 49 27 Z" fill="#f5b82e"/>'
-    + '<g transform="translate(19 -6) scale(.72)"><path d="M8 9 Q4 18 9 25 Q18 29 27 25 Q32 18 28 9 Z" fill="#c97d2a" stroke="#8a5216" stroke-width="1.6"/>'
-    + '<rect x="6" y="5" width="24" height="5.5" rx="2.7" fill="#a8641e" stroke="#8a5216" stroke-width="1.4"/>'
-    + '<path d="M9 6 Q11 2 18 2.5 Q25 2 27 6 Q25 9 24 13 Q23 15 22 13 Q21 9 18 9 Q14 9 13 12 Q12 14.5 11 12 Q10 9 9 6 Z" fill="#f5b82e"/></g>',
-});
-
-export const WEEK_CAP_SVG = weekPlanner('week-cap', {
-  page: '#f0f8ff', edge: '#2b3a67', header: '#5bb0ea',
-  rows: ['#e2343f', '#ffd84d', '#5bb0ea', '#3d9a4a', '#e8384f', '#2b3a67'],
-  topper: '<path d="M12 22 Q11 5 28 2 Q42 0 47 8 Q51 15 46 18 Q44 13 40 13 Q43 18 43 22 Q28 19 12 22 Z" fill="#fff" stroke="#9fb3c8" stroke-width="1.6" stroke-linejoin="round"/>',
-});
-
-export const WEEK_BOW_SVG = weekPlanner('week-bow', {
-  page: '#fff4f9', edge: '#c2337a', header: '#ff5fa2',
-  rows: ['#e2343f', '#f08a24', '#f2c14e', '#3d9a4a', '#2b6fd6', '#7b3fc4'],
-  topper: `<g transform="translate(-16 -7) scale(1.5)">${bowTie(32, 13, '#7b3fc4', '#4a2380', '#fff')}</g>`,
-});
+export const FLOWER_BOW_SVG = bigBowTie('bow-flowers', '#ffd84d', '#c98a10',
+  `${flower(14, 29)}${flower(11, 44)}${flower(21, 37)}${flower(50, 29)}${flower(53, 44)}${flower(43, 37)}`, '#f08a24');

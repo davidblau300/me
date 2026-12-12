@@ -71,11 +71,11 @@ describe('cast art', () => {
     expect(logoDecor).toBe('bowtie');
   });
 
-  it('gives every style its own planner for my week, on the menu and the screen', () => {
-    const expected = { animals: 'week-ears', princesses: 'week-crown', emotions: 'week-orbs', pooh: 'week-honey', smurfs: 'week-cap', bowties: 'week-bow' };
+  it('gives every style its own character for my week, on the menu and the screen', () => {
+    const expected = { animals: 'chipmunk', princesses: 'ice-princess', emotions: 'anxiety', pooh: 'roo', smurfs: 'handy-smurf', bowties: 'bow-flowers' };
     for (const [cast, className] of Object.entries(expected)) {
       const art = CAST_ART[cast as keyof typeof CAST_ART];
-      expect(art.weekMascot).toContain(`class="week-planner ${className}"`);
+      expect(art.weekMascot).toContain(`class="${className}"`);
       expect(art.picker.week).toBe(art.weekMascot);
     }
     expect(new Set(Object.values(CAST_ART).map((art) => art.weekMascot)).size).toBe(Object.keys(CAST_ART).length);

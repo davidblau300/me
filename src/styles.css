@@ -118,7 +118,7 @@ body { background: #fff6f4; font-family: 'Varela Round', system-ui, sans-serif; 
 .pick-weather { background: #fff1e3; border-color: #1f5e2a; color: #1f5e2a; box-shadow: 6px 6px 0 #f47b20; }
 .pick-schedule { background: #ffe4f0; border-color: #c2185b; color: #c2185b; box-shadow: 6px 6px 0 #ff6fae; }
 .pick-design { background: #f4ecff; border-color: #6a3fb5; color: #6a3fb5; box-shadow: 6px 6px 0 #ff6fb0; }
-.pick-week { background: #fff0f6; border-color: #a3175a; color: #a3175a; box-shadow: 6px 6px 0 #ffcc00; }
+.pick-week { background: #fff3e6; border-color: #8a4a1e; color: #8a4a1e; box-shadow: 6px 6px 0 #f3b08a; }
 .pick-recipes { background: #fff7e0; border-color: #8a5a00; color: #8a5a00; box-shadow: 6px 6px 0 #3a8f3a; }
 .pick-art { display: grid; place-items: center; width: 62px; height: 62px; flex-shrink: 0; }
 .pick-art svg { width: 100%; height: 100%; }
@@ -194,24 +194,24 @@ body { background: #fff6f4; font-family: 'Varela Round', system-ui, sans-serif; 
 .day-tab.filled::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-inline-start: 5px; border-radius: 50%; background: currentColor; vertical-align: middle; }
 .week-entry { cursor: pointer; user-select: none; -webkit-user-select: none; }
 .app[data-screen="week"] {
-  --bg: var(--pal-bg, #fff8e1); --dot: var(--pal-dot, #ffe9a8); --ink: var(--pal-ink, #1a1a1a); --muted: var(--pal-muted, #5a5040);
-  --primary: var(--pal-primary, #111111); --accent: var(--pal-accent, #e3191b); --accent-2: var(--pal-accent-2, #ffcc00);
-  --accent-2-edge: var(--pal-accent-2-edge, #b38f00); --tint: var(--pal-tint, #ffe9a8); --dot-size: 22px;
+  --bg: var(--pal-bg, #fbf0e2); --dot: var(--pal-dot, #f0dcc0); --ink: var(--pal-ink, #3a2010); --muted: var(--pal-muted, #6b5038);
+  --primary: var(--pal-primary, #8a4a1e); --accent: var(--pal-accent, #b5652b); --accent-2: var(--pal-accent-2, #f3c77a);
+  --accent-2-edge: var(--pal-accent-2-edge, #c98a3a); --tint: var(--pal-tint, #f7e2c4); --dot-size: 22px;
 }
 html[data-cast="princesses"] .app[data-screen="week"] {
-  --bg: var(--pal-bg, #f2f5ff); --dot: var(--pal-dot, #dde5ff); --ink: var(--pal-ink, #1c2552); --muted: var(--pal-muted, #4f5a80);
-  --primary: var(--pal-primary, #2b4aa0); --accent: var(--pal-accent, #8a5cd6); --accent-2: var(--pal-accent-2, #f2c14e);
-  --accent-2-edge: var(--pal-accent-2-edge, #b8860b); --tint: var(--pal-tint, #e6ddff);
+  --bg: var(--pal-bg, #eef9ff); --dot: var(--pal-dot, #d4eefb); --ink: var(--pal-ink, #12324a); --muted: var(--pal-muted, #4a6a80);
+  --primary: var(--pal-primary, #2f7fb8); --accent: var(--pal-accent, #5fb4e8); --accent-2: var(--pal-accent-2, #d8c27a);
+  --accent-2-edge: var(--pal-accent-2-edge, #b8a050); --tint: var(--pal-tint, #dff2fc);
 }
 html[data-cast="emotions"] .app[data-screen="week"] {
-  --bg: var(--pal-bg, #f1f0fb); --dot: var(--pal-dot, #dcd9f5); --ink: var(--pal-ink, #1f2a3a); --muted: var(--pal-muted, #55597a);
-  --primary: var(--pal-primary, #2b2b52); --accent: var(--pal-accent, #4f8ce0); --accent-2: var(--pal-accent-2, #ffd52e);
-  --accent-2-edge: var(--pal-accent-2-edge, #c9a000); --tint: var(--pal-tint, #dbe8fb);
+  --bg: var(--pal-bg, #fff3e8); --dot: var(--pal-dot, #ffdcc0); --ink: var(--pal-ink, #3a1a08); --muted: var(--pal-muted, #6e4a36);
+  --primary: var(--pal-primary, #b8501a); --accent: var(--pal-accent, #f08a3a); --accent-2: var(--pal-accent-2, #4f8a84);
+  --accent-2-edge: var(--pal-accent-2-edge, #2f5f5a); --tint: var(--pal-tint, #ffe2c8);
 }
 html[data-cast="pooh"] .app[data-screen="week"] {
-  --bg: var(--pal-bg, #fff6dc); --dot: var(--pal-dot, #fde7a6); --ink: var(--pal-ink, #3d2510); --muted: var(--pal-muted, #6e5536);
-  --primary: var(--pal-primary, #8a5216); --accent: var(--pal-accent, #c8102e); --accent-2: var(--pal-accent-2, #f5b82e);
-  --accent-2-edge: var(--pal-accent-2-edge, #c98a10); --tint: var(--pal-tint, #ffe6a3);
+  --bg: var(--pal-bg, #f6efe4); --dot: var(--pal-dot, #e8d9c0); --ink: var(--pal-ink, #2a2010); --muted: var(--pal-muted, #5e5038);
+  --primary: var(--pal-primary, #3d6fb3); --accent: var(--pal-accent, #5a8fd6); --accent-2: var(--pal-accent-2, #c9965a);
+  --accent-2-edge: var(--pal-accent-2-edge, #8a5f2e); --tint: var(--pal-tint, #e6eefa);
 }
 html[data-cast="smurfs"] .app[data-screen="week"] {
   --bg: var(--pal-bg, #eef7ff); --dot: var(--pal-dot, #d3e9fb); --ink: var(--pal-ink, #1d2747); --muted: var(--pal-muted, #4c5a7a);
@@ -219,11 +219,11 @@ html[data-cast="smurfs"] .app[data-screen="week"] {
   --accent-2-edge: var(--pal-accent-2-edge, #d9a800); --tint: var(--pal-tint, #d6ecff);
 }
 html[data-cast="bowties"] .app[data-screen="week"] {
-  --bg: var(--pal-bg, #fff4f9); --dot: var(--pal-dot, #ffd9ea); --ink: var(--pal-ink, #3a1028); --muted: var(--pal-muted, #6e4a5c);
-  --primary: var(--pal-primary, #c2337a); --accent: var(--pal-accent, #ff5fa2); --accent-2: var(--pal-accent-2, #7b3fc4);
-  --accent-2-edge: var(--pal-accent-2-edge, #4a2380); --tint: var(--pal-tint, #ffe0ee);
+  --bg: var(--pal-bg, #fffbe8); --dot: var(--pal-dot, #fff0b0); --ink: var(--pal-ink, #3a2a08); --muted: var(--pal-muted, #6e5a30);
+  --primary: var(--pal-primary, #a86e00); --accent: var(--pal-accent, #f08a24); --accent-2: var(--pal-accent-2, #ffd84d);
+  --accent-2-edge: var(--pal-accent-2-edge, #c98a10); --tint: var(--pal-tint, #fff2c0);
 }
-.week-theme .mascot svg { width: 58px; height: 58px; }
+.week-theme .mascot svg { width: 54px; height: 61px; }
 /* Seven days must all fit, so today's tab is never scrolled out of sight. */
 .week-body .day-tabs { overflow: visible; gap: 4px; }
 .week-body .day-tab { flex: 1 1 0; min-width: 0; padding: 6px 0; font-size: 13px; text-align: center; }
@@ -274,7 +274,7 @@ html[data-cast="princesses"] .pick-tasks { background: #f2f5ff; border-color: #2
 html[data-cast="princesses"] .pick-calendar { background: #eef6ff; border-color: #3f6fae; color: #3f6fae; box-shadow: 6px 6px 0 #6fa8dc; }
 html[data-cast="princesses"] .pick-weather { background: #e6f8f6; border-color: #0b7a75; color: #0b7a75; box-shadow: 6px 6px 0 #8a5cd6; }
 html[data-cast="princesses"] .pick-schedule { background: #fff8e6; border-color: #8a6200; color: #8a6200; box-shadow: 6px 6px 0 #c8102e; }
-html[data-cast="princesses"] .pick-week { background: #fdf0ff; border-color: #8a3fa8; color: #8a3fa8; box-shadow: 6px 6px 0 #f2c14e; }
+html[data-cast="princesses"] .pick-week { background: #eef9ff; border-color: #2f7fb8; color: #2f7fb8; box-shadow: 6px 6px 0 #b8e2f8; }
 html[data-cast="princesses"] .pick-design { background: #fff0f7; border-color: #b83b7e; color: #b83b7e; box-shadow: 6px 6px 0 #f4a6c8; }
 .crowned { position: relative; display: inline-block; padding: 0 6px; }
 .crowned .crown { position: absolute; top: -18px; left: 50%; width: 38px; height: 25px; transform: translateX(-50%); }
@@ -356,7 +356,7 @@ html[data-cast="emotions"] .pick-tasks { background: #fffbe0; border-color: #1f5
 html[data-cast="emotions"] .pick-calendar { background: #f4eefc; border-color: #6c3fb0; color: #6c3fb0; box-shadow: 6px 6px 0 #c8a6ff; }
 html[data-cast="emotions"] .pick-weather { background: #eaf2fd; border-color: #2f5fb3; color: #2f5fb3; box-shadow: 6px 6px 0 #9cc3f0; }
 html[data-cast="emotions"] .pick-schedule { background: #fff0ec; border-color: #c0281e; color: #c0281e; box-shadow: 6px 6px 0 #ff9a3c; }
-html[data-cast="emotions"] .pick-week { background: #fff6e8; border-color: #b8560f; color: #b8560f; box-shadow: 6px 6px 0 #6fc3ff; }
+html[data-cast="emotions"] .pick-week { background: #fff2e6; border-color: #b8501a; color: #b8501a; box-shadow: 6px 6px 0 #4f8a84; }
 html[data-cast="emotions"] .pick-recipes { background: #eefae8; border-color: #3d8a2a; color: #3d8a2a; box-shadow: 6px 6px 0 #c58df0; }
 html[data-cast="emotions"] .pick-design { background: #e8fbfb; border-color: #13968f; color: #13968f; box-shadow: 6px 6px 0 #ffb3d1; }
 html[data-cast="emotions"] .mascot svg, html[data-cast="emotions"] .recipes-theme .mascot svg { width: 54px; height: 61px; }
@@ -402,7 +402,7 @@ html[data-cast="pooh"] .pick-tasks { background: #fff6dc; border-color: #c8102e;
 html[data-cast="pooh"] .pick-calendar { background: #fff0f4; border-color: #c2477a; color: #c2477a; box-shadow: 6px 6px 0 #f7b2c8; }
 html[data-cast="pooh"] .pick-weather { background: #eef0f6; border-color: #5a6788; color: #5a6788; box-shadow: 6px 6px 0 #f08aa8; }
 html[data-cast="pooh"] .pick-schedule { background: #f6efe6; border-color: #7a4e24; color: #7a4e24; box-shadow: 6px 6px 0 #8cbf5a; }
-html[data-cast="pooh"] .pick-week { background: #fffbea; border-color: #9a6a12; color: #9a6a12; box-shadow: 6px 6px 0 #c8102e; }
+html[data-cast="pooh"] .pick-week { background: #eef4fd; border-color: #3d6fb3; color: #3d6fb3; box-shadow: 6px 6px 0 #c9965a; }
 html[data-cast="pooh"] .pick-design { background: #fff2e6; border-color: #d9661a; color: #d9661a; box-shadow: 6px 6px 0 #2a1a10; }
 html[data-cast="pooh"] .pick-recipes { background: #f3f9e6; border-color: #4f8a2a; color: #4f8a2a; box-shadow: 6px 6px 0 #e8782a; }
 html[data-cast="pooh"] .mascot svg, html[data-cast="pooh"] .recipes-theme .mascot svg { width: 54px; height: 61px; }
@@ -448,7 +448,7 @@ html[data-cast="smurfs"] .pick-tasks { background: #f0f8ff; border-color: #2a7fd
 html[data-cast="smurfs"] .pick-calendar { background: #fff3f2; border-color: #c8282e; color: #c8282e; box-shadow: 6px 6px 0 #5bb0ea; }
 html[data-cast="smurfs"] .pick-weather { background: #eef6fb; border-color: #2f6fa8; color: #2f6fa8; box-shadow: 6px 6px 0 #e8384f; }
 html[data-cast="smurfs"] .pick-schedule { background: #f3f6fb; border-color: #2b3a67; color: #2b3a67; box-shadow: 6px 6px 0 #9fd3ff; }
-html[data-cast="smurfs"] .pick-week { background: #eef9ff; border-color: #1d6fa8; color: #1d6fa8; box-shadow: 6px 6px 0 #ff8fb1; }
+html[data-cast="smurfs"] .pick-week { background: #fffbe8; border-color: #2f6fa8; color: #2f6fa8; box-shadow: 6px 6px 0 #ffcf3d; }
 html[data-cast="smurfs"] .pick-design { background: #fff6ec; border-color: #d94f6a; color: #d94f6a; box-shadow: 6px 6px 0 #ffcf3d; }
 html[data-cast="smurfs"] .pick-recipes { background: #f2fbf0; border-color: #2f8a3a; color: #2f8a3a; box-shadow: 6px 6px 0 #e2343f; }
 html[data-cast="smurfs"] .mascot svg, html[data-cast="smurfs"] .recipes-theme .mascot svg { width: 54px; height: 61px; }
@@ -495,7 +495,7 @@ html[data-cast="bowties"] .pick-tasks { background: #fff4f9; border-color: #d633
 html[data-cast="bowties"] .pick-calendar { background: #f7f2ff; border-color: #7b3fc4; color: #7b3fc4; box-shadow: 6px 6px 0 #ffd84d; }
 html[data-cast="bowties"] .pick-weather { background: #eef4fa; border-color: #1f2a3a; color: #1f2a3a; box-shadow: 6px 6px 0 #d62839; }
 html[data-cast="bowties"] .pick-schedule { background: #f1f6ff; border-color: #2b6fd6; color: #2b6fd6; box-shadow: 6px 6px 0 #f2c14e; }
-html[data-cast="bowties"] .pick-week { background: #fff8ee; border-color: #c2571a; color: #c2571a; box-shadow: 6px 6px 0 #7b3fc4; }
+html[data-cast="bowties"] .pick-week { background: #fffbe6; border-color: #a86e00; color: #a86e00; box-shadow: 6px 6px 0 #f08a24; }
 html[data-cast="bowties"] .pick-design { background: #effaf9; border-color: #13968f; color: #13968f; box-shadow: 6px 6px 0 #f08a24; }
 html[data-cast="bowties"] .pick-recipes { background: #f3faee; border-color: #3d9a4a; color: #3d9a4a; box-shadow: 6px 6px 0 #e2343f; }
 html[data-cast="bowties"] .mascot svg, html[data-cast="bowties"] .recipes-theme .mascot svg { width: 54px; height: 61px; }

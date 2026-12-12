@@ -74,11 +74,11 @@ describe('mountWeek', () => {
     expect(root.querySelector('.schedule-empty')?.textContent).toBe(COPY.weekEmpty);
   });
 
-  it('shows the chosen style\'s own planner', () => {
+  it('shows the chosen style\'s own character', () => {
     savePrefs(localStorage, { ...DEFAULT_PREFS, cast: 'pooh' });
     start();
 
-    expect(root.querySelector('.week-theme .mascot svg.week-honey')).not.toBeNull();
+    expect(root.querySelector('.week-theme .mascot svg.roo')).not.toBeNull();
   });
 
   it('adds to the chosen day, in time order, and saves it', () => {
