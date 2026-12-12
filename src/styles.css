@@ -187,6 +187,29 @@ body { background: #fff6f4; font-family: 'Varela Round', system-ui, sans-serif; 
 .ribbon-time { font-size: 12px; opacity: .85; }
 .schedule-empty { background: #fff; border: 2px dashed var(--accent); border-radius: 18px; padding: 18px; margin-top: 24px; text-align: center; font-family: var(--font-display); font-weight: var(--display-weight); font-size: calc(17px * var(--display-scale)); line-height: 1.6; color: var(--muted); }
 
+/* Timetable: photo and typing, for friends who have no private link */
+.schedule-tools { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 8px; }
+.tool { flex: 1 1 0; min-width: 130px; font: inherit; font-size: 15px; padding: 12px 14px; border-radius: 22px; border: 2px solid var(--primary); background: #fff; color: var(--primary); cursor: pointer; }
+.tool-edit, .tool-done, .tool-add { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tool-danger { border-color: #b8243a; color: #b8243a; }
+.schedule-photo { margin: 14px 0 4px; cursor: zoom-in; }
+.schedule-photo img { display: block; width: 100%; border-radius: 16px; border: 2px solid var(--accent); background: #fff; }
+.schedule-photo.compact img { max-height: 150px; object-fit: cover; object-position: top; }
+.photo-hint { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 4px; }
+.schedule-note { text-align: center; color: var(--muted); margin: 18px 8px; line-height: 1.5; }
+.schedule-note.warn { color: #b8243a; background: #fff; border: 2px solid #f2b8c2; border-radius: 14px; padding: 10px 14px; margin: 10px 0; }
+.edit-slot { width: 100%; font: inherit; color: inherit; text-align: start; background: none; border: 0; padding: 0; cursor: pointer; }
+.lesson.empty-cell { border-style: dashed; box-shadow: none; background: rgba(255,255,255,.7); }
+.time-pair { display: flex; gap: 10px; }
+.time-pair > div { flex: 1; min-width: 0; }
+.photo-viewer { position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; background: rgba(20,12,18,.92); padding: calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom)); }
+.photo-viewer[hidden] { display: none; }
+.photo-viewer-tools { display: flex; gap: 10px; margin-bottom: 10px; }
+.photo-viewer .tool { min-width: 0; }
+.photo-scroll { flex: 1; overflow: auto; border-radius: 12px; -webkit-overflow-scrolling: touch; }
+.photo-scroll img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+.photo-scroll img.zoomed { width: 260%; max-width: none; cursor: zoom-out; }
+
 /* My week — the timetable's look, filled in by her */
 .week-title { flex: 1; margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-size: calc(22px * var(--display-scale)); color: var(--primary); }
 .week-body { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
@@ -225,8 +248,8 @@ html[data-cast="bowties"] .app[data-screen="week"] {
 }
 .week-theme .mascot svg { width: 54px; height: 61px; }
 /* Seven days must all fit, so today's tab is never scrolled out of sight. */
-.week-body .day-tabs { overflow: visible; gap: 4px; }
-.week-body .day-tab { flex: 1 1 0; min-width: 0; padding: 6px 0; font-size: 13px; text-align: center; }
+.week-body .day-tabs, .schedule-body .day-tabs { overflow: visible; gap: 4px; }
+.week-body .day-tab, .schedule-body .day-tab { flex: 1 1 0; min-width: 0; padding: 6px 0; font-size: 13px; text-align: center; }
 
 /* Design — Daisy */
 .daisy-theme .mascot svg { width: 56px; height: 58px; }
