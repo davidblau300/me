@@ -113,7 +113,7 @@ interface Shell {
 
 function buildShell(onBack: () => void, art: CastArt): Shell {
   const app = document.createElement('div');
-  app.className = 'app minnie-theme';
+  app.className = 'app week-theme';
   app.dataset.screen = 'week';
 
   const head = document.createElement('header');
@@ -123,7 +123,7 @@ function buildShell(onBack: () => void, art: CastArt): Shell {
   logo.textContent = 'me';
   const mascot = document.createElement('span');
   mascot.className = 'mascot';
-  mascot.innerHTML = art.scheduleMascot;
+  mascot.innerHTML = art.weekMascot;
   const title = document.createElement('h1');
   title.className = 'week-title';
   title.textContent = COPY.routeWeek;

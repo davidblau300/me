@@ -35,7 +35,7 @@ body { background: #fff6f4; font-family: 'Varela Round', system-ui, sans-serif; 
   --primary: var(--pal-primary, #1f5e2a); --accent: var(--pal-accent, #f47b20); --accent-2: var(--pal-accent-2, #2b5aa5);
   --accent-2-edge: var(--pal-accent-2-edge, #1d4580); --tint: var(--pal-tint, #fff);
 }
-.app[data-screen="schedule"], .app[data-screen="week"] {
+.app[data-screen="schedule"] {
   --bg: var(--pal-bg, #ffe4f0); --dot: var(--pal-dot, #fff); --ink: var(--pal-ink, #3a0d22); --muted: var(--pal-muted, #6b4a5a);
   --primary: var(--pal-primary, #c2185b); --accent: var(--pal-accent, #e8318a); --accent-2: var(--pal-accent-2, #ff9cc8);
   --accent-2-edge: var(--pal-accent-2-edge, #e8318a); --tint: var(--pal-tint, #ffd1e3); --dot-size: 22px;
@@ -193,6 +193,37 @@ body { background: #fff6f4; font-family: 'Varela Round', system-ui, sans-serif; 
 .day-tab.today { font-weight: 700; }
 .day-tab.filled::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-inline-start: 5px; border-radius: 50%; background: currentColor; vertical-align: middle; }
 .week-entry { cursor: pointer; user-select: none; -webkit-user-select: none; }
+.app[data-screen="week"] {
+  --bg: var(--pal-bg, #fff8e1); --dot: var(--pal-dot, #ffe9a8); --ink: var(--pal-ink, #1a1a1a); --muted: var(--pal-muted, #5a5040);
+  --primary: var(--pal-primary, #111111); --accent: var(--pal-accent, #e3191b); --accent-2: var(--pal-accent-2, #ffcc00);
+  --accent-2-edge: var(--pal-accent-2-edge, #b38f00); --tint: var(--pal-tint, #ffe9a8); --dot-size: 22px;
+}
+html[data-cast="princesses"] .app[data-screen="week"] {
+  --bg: var(--pal-bg, #f2f5ff); --dot: var(--pal-dot, #dde5ff); --ink: var(--pal-ink, #1c2552); --muted: var(--pal-muted, #4f5a80);
+  --primary: var(--pal-primary, #2b4aa0); --accent: var(--pal-accent, #8a5cd6); --accent-2: var(--pal-accent-2, #f2c14e);
+  --accent-2-edge: var(--pal-accent-2-edge, #b8860b); --tint: var(--pal-tint, #e6ddff);
+}
+html[data-cast="emotions"] .app[data-screen="week"] {
+  --bg: var(--pal-bg, #f1f0fb); --dot: var(--pal-dot, #dcd9f5); --ink: var(--pal-ink, #1f2a3a); --muted: var(--pal-muted, #55597a);
+  --primary: var(--pal-primary, #2b2b52); --accent: var(--pal-accent, #4f8ce0); --accent-2: var(--pal-accent-2, #ffd52e);
+  --accent-2-edge: var(--pal-accent-2-edge, #c9a000); --tint: var(--pal-tint, #dbe8fb);
+}
+html[data-cast="pooh"] .app[data-screen="week"] {
+  --bg: var(--pal-bg, #fff6dc); --dot: var(--pal-dot, #fde7a6); --ink: var(--pal-ink, #3d2510); --muted: var(--pal-muted, #6e5536);
+  --primary: var(--pal-primary, #8a5216); --accent: var(--pal-accent, #c8102e); --accent-2: var(--pal-accent-2, #f5b82e);
+  --accent-2-edge: var(--pal-accent-2-edge, #c98a10); --tint: var(--pal-tint, #ffe6a3);
+}
+html[data-cast="smurfs"] .app[data-screen="week"] {
+  --bg: var(--pal-bg, #eef7ff); --dot: var(--pal-dot, #d3e9fb); --ink: var(--pal-ink, #1d2747); --muted: var(--pal-muted, #4c5a7a);
+  --primary: var(--pal-primary, #2b3a67); --accent: var(--pal-accent, #3d8fd6); --accent-2: var(--pal-accent-2, #ffd84d);
+  --accent-2-edge: var(--pal-accent-2-edge, #d9a800); --tint: var(--pal-tint, #d6ecff);
+}
+html[data-cast="bowties"] .app[data-screen="week"] {
+  --bg: var(--pal-bg, #fff4f9); --dot: var(--pal-dot, #ffd9ea); --ink: var(--pal-ink, #3a1028); --muted: var(--pal-muted, #6e4a5c);
+  --primary: var(--pal-primary, #c2337a); --accent: var(--pal-accent, #ff5fa2); --accent-2: var(--pal-accent-2, #7b3fc4);
+  --accent-2-edge: var(--pal-accent-2-edge, #4a2380); --tint: var(--pal-tint, #ffe0ee);
+}
+.week-theme .mascot svg { width: 58px; height: 58px; }
 /* Seven days must all fit, so today's tab is never scrolled out of sight. */
 .week-body .day-tabs { overflow: visible; gap: 4px; }
 .week-body .day-tab { flex: 1 1 0; min-width: 0; padding: 6px 0; font-size: 13px; text-align: center; }
@@ -229,7 +260,7 @@ html[data-cast="princesses"] .app[data-screen="weather"] {
   --primary: var(--pal-primary, #0b7a75); --accent: var(--pal-accent, #8a5cd6); --accent-2: var(--pal-accent-2, #ff7f50);
   --accent-2-edge: var(--pal-accent-2-edge, #d9623b); --tint: var(--pal-tint, #fff);
 }
-html[data-cast="princesses"] .app[data-screen="schedule"], html[data-cast="princesses"] .app[data-screen="week"] {
+html[data-cast="princesses"] .app[data-screen="schedule"] {
   --bg: var(--pal-bg, #fff8e6); --dot: var(--pal-dot, #ffecb3); --ink: var(--pal-ink, #3d2a0a); --muted: var(--pal-muted, #6e5a36);
   --primary: var(--pal-primary, #8a6200); --accent: var(--pal-accent, #a8741a); --accent-2: var(--pal-accent-2, #c8102e);
   --accent-2-edge: var(--pal-accent-2-edge, #9b0d23); --tint: var(--pal-tint, #fff1c4);
@@ -306,7 +337,7 @@ html[data-cast="emotions"] .app[data-screen="weather"] {
   --primary: var(--pal-primary, #2f5fb3); --accent: var(--pal-accent, #4f8ce0); --accent-2: var(--pal-accent-2, #9cc3f0);
   --accent-2-edge: var(--pal-accent-2-edge, #3f6fae); --tint: var(--pal-tint, #fff);
 }
-html[data-cast="emotions"] .app[data-screen="schedule"], html[data-cast="emotions"] .app[data-screen="week"] {
+html[data-cast="emotions"] .app[data-screen="schedule"] {
   --bg: var(--pal-bg, #fff0ec); --dot: var(--pal-dot, #ffd2c6); --ink: var(--pal-ink, #3a0f0a); --muted: var(--pal-muted, #6e3a32);
   --primary: var(--pal-primary, #c0281e); --accent: var(--pal-accent, #e8431f); --accent-2: var(--pal-accent-2, #ff9a3c);
   --accent-2-edge: var(--pal-accent-2-edge, #c26a10); --tint: var(--pal-tint, #ffe1d6);
@@ -352,7 +383,7 @@ html[data-cast="pooh"] .app[data-screen="weather"] {
   --primary: var(--pal-primary, #5a6788); --accent: var(--pal-accent, #8a94b5); --accent-2: var(--pal-accent-2, #f08aa8);
   --accent-2-edge: var(--pal-accent-2-edge, #c9607f); --tint: var(--pal-tint, #fff);
 }
-html[data-cast="pooh"] .app[data-screen="schedule"], html[data-cast="pooh"] .app[data-screen="week"] {
+html[data-cast="pooh"] .app[data-screen="schedule"] {
   --bg: var(--pal-bg, #f6efe6); --dot: var(--pal-dot, #e6d6c0); --ink: var(--pal-ink, #3a2814); --muted: var(--pal-muted, #6b5640);
   --primary: var(--pal-primary, #7a4e24); --accent: var(--pal-accent, #a87442); --accent-2: var(--pal-accent-2, #8cbf5a);
   --accent-2-edge: var(--pal-accent-2-edge, #5e9a32); --tint: var(--pal-tint, #f2e6d4);
@@ -398,7 +429,7 @@ html[data-cast="smurfs"] .app[data-screen="weather"] {
   --primary: var(--pal-primary, #2f6fa8); --accent: var(--pal-accent, #5bb0ea); --accent-2: var(--pal-accent-2, #e8384f);
   --accent-2-edge: var(--pal-accent-2-edge, #b8243a); --tint: var(--pal-tint, #fff);
 }
-html[data-cast="smurfs"] .app[data-screen="schedule"], html[data-cast="smurfs"] .app[data-screen="week"] {
+html[data-cast="smurfs"] .app[data-screen="schedule"] {
   --bg: var(--pal-bg, #f3f6fb); --dot: var(--pal-dot, #dbe3f0); --ink: var(--pal-ink, #1a2233); --muted: var(--pal-muted, #4f5a70);
   --primary: var(--pal-primary, #2b3a67); --accent: var(--pal-accent, #4f8fd6); --accent-2: var(--pal-accent-2, #9fd3ff);
   --accent-2-edge: var(--pal-accent-2-edge, #4f8fd6); --tint: var(--pal-tint, #e6eefa);
@@ -445,7 +476,7 @@ html[data-cast="bowties"] .app[data-screen="weather"] {
   --primary: var(--pal-primary, #1f2a3a); --accent: var(--pal-accent, #d62839); --accent-2: var(--pal-accent-2, #f7a23a);
   --accent-2-edge: var(--pal-accent-2-edge, #c97a10); --tint: var(--pal-tint, #fff);
 }
-html[data-cast="bowties"] .app[data-screen="schedule"], html[data-cast="bowties"] .app[data-screen="week"] {
+html[data-cast="bowties"] .app[data-screen="schedule"] {
   --bg: var(--pal-bg, #f1f6ff); --dot: var(--pal-dot, #d6e4fb); --ink: var(--pal-ink, #142440); --muted: var(--pal-muted, #4a5a76);
   --primary: var(--pal-primary, #2b6fd6); --accent: var(--pal-accent, #a8743f); --accent-2: var(--pal-accent-2, #f2c98a);
   --accent-2-edge: var(--pal-accent-2-edge, #c9974f); --tint: var(--pal-tint, #e4eefd);

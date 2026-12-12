@@ -563,18 +563,72 @@ export const GIFT_FAB_SVG = '<svg class="gift" viewBox="0 0 92 82" aria-hidden="
   + '<rect x="41" y="20" width="10" height="58" fill="#ffd84d"/><circle cx="46" cy="57" r="15" fill="#55288f"/>'
   + '<path d="M46 46 V68 M35 57 H57" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>';
 
-// Original weekly-planner page: seven coloured day rows under two binder rings (shared by every style).
-export const WEEK_SVG = `<svg class="week-planner" viewBox="0 0 64 64" aria-hidden="true">
-<rect x="9" y="8" width="46" height="52" rx="7" fill="#fff" stroke="#111" stroke-width="2.4"/>
-<rect x="9" y="8" width="46" height="11" rx="7" fill="#e8318a" stroke="#111" stroke-width="2.4"/>
-<rect x="20" y="3" width="5" height="11" rx="2.5" fill="#fff" stroke="#111" stroke-width="2"/>
-<rect x="39" y="3" width="5" height="11" rx="2.5" fill="#fff" stroke="#111" stroke-width="2"/>
-<g stroke-linecap="round" stroke-width="3.6">
-<line x1="16" y1="25" x2="48" y2="25" stroke="#ffcc00"/>
-<line x1="16" y1="30.5" x2="40" y2="30.5" stroke="#a875ff"/>
-<line x1="16" y1="36" x2="46" y2="36" stroke="#3fb3f2"/>
-<line x1="16" y1="41.5" x2="36" y2="41.5" stroke="#ff5c8a"/>
-<line x1="16" y1="47" x2="44" y2="47" stroke="#3ccf7a"/>
-<line x1="16" y1="52.5" x2="30" y2="52.5" stroke="#f47b20"/>
-</g>
-</svg>`;
+interface PlannerLook {
+  page: string;
+  edge: string;
+  header: string;
+  rows: readonly string[];
+  /** Drawn before the page (peeks out from behind it). */
+  behind?: string;
+  /** Drawn over the top of the page. */
+  topper?: string;
+}
+
+const PLANNER_ROW_LENGTHS = [32, 24, 30, 20, 28, 14];
+
+// Original weekly-planner page: six coloured day rows under two binder rings, dressed in each style's motif.
+function weekPlanner(className: string, look: PlannerLook): string {
+  const rows = look.rows.map((color, index) => {
+    const y = 33 + index * 4.8;
+    return `<line x1="16" y1="${y}" x2="${16 + PLANNER_ROW_LENGTHS[index]}" y2="${y}" stroke="${color}"/>`;
+  }).join('');
+  return `<svg class="week-planner ${className}" viewBox="0 0 64 64" aria-hidden="true">${look.behind ?? ''}`
+    + `<rect x="9" y="16" width="46" height="46" rx="7" fill="${look.page}"/>`
+    + `<path d="M9 23 Q9 16 16 16 H48 Q55 16 55 23 V27 H9 Z" fill="${look.header}"/>`
+    + `<rect x="9" y="16" width="46" height="46" rx="7" fill="none" stroke="${look.edge}" stroke-width="2.4"/>`
+    + `<line x1="9" y1="27" x2="55" y2="27" stroke="${look.edge}" stroke-width="2"/>`
+    + `<rect x="20" y="11" width="5" height="11" rx="2.5" fill="#fff" stroke="${look.edge}" stroke-width="2"/>`
+    + `<rect x="39" y="11" width="5" height="11" rx="2.5" fill="#fff" stroke="${look.edge}" stroke-width="2"/>`
+    + `<g stroke-linecap="round" stroke-width="3.4">${rows}</g>${look.topper ?? ''}</svg>`;
+}
+
+export const WEEK_EARS_SVG = weekPlanner('week-ears', {
+  page: '#fff', edge: '#111', header: '#e3191b',
+  rows: ['#ffcc00', '#e3191b', '#111', '#ffcc00', '#e3191b', '#111'],
+  behind: '<circle cx="12" cy="14" r="10" fill="#111"/><circle cx="52" cy="14" r="10" fill="#111"/>',
+});
+
+export const WEEK_CROWN_SVG = weekPlanner('week-crown', {
+  page: '#fff8e6', edge: '#2b4aa0', header: '#6fa8dc',
+  rows: ['#f4a6c8', '#f2c14e', '#8a5cd6', '#6fa8dc', '#d62828', '#0b7a75'],
+  topper: '<g transform="translate(14 -4) scale(.9)"><path d="M3 23 L6 6 L14 14 L20 3 L26 14 L34 6 L37 23 Z" fill="#f5c242" stroke="#b8860b" stroke-width="1.6" stroke-linejoin="round"/>'
+    + '<circle cx="20" cy="17" r="2.4" fill="#d62828"/><circle cx="11" cy="18" r="1.7" fill="#2b4aa0"/><circle cx="29" cy="18" r="1.7" fill="#2b4aa0"/></g>',
+});
+
+export const WEEK_ORBS_SVG = weekPlanner('week-orbs', {
+  page: '#fff', edge: '#2b2b52', header: '#2b2b52',
+  rows: ['#ffd52e', '#4f8ce0', '#e8431f', '#9b6ad1', '#6bc24a', '#4f8ce0'],
+  topper: ([['#ffd52e', 12], ['#4f8ce0', 22], ['#e8431f', 32], ['#9b6ad1', 42], ['#6bc24a', 52]] as const)
+    .map(([color, cx]) => `<circle cx="${cx}" cy="8" r="5" fill="${color}" stroke="#2b2b52" stroke-width=".8"/><circle cx="${cx - 1.7}" cy="6.3" r="1.5" fill="#fff" opacity=".75"/>`).join(''),
+});
+
+export const WEEK_HONEY_SVG = weekPlanner('week-honey', {
+  page: '#fff6dc', edge: '#8a5216', header: '#f5b82e',
+  rows: ['#c8102e', '#c97d2a', '#8cbf5a', '#f08aa8', '#f5b82e', '#5a6788'],
+  topper: '<path d="M14 27 Q14 31 16 31 Q18 31 18 27 Z M30 27 Q30 33 32.5 33 Q35 33 35 27 Z M45 27 Q45 30 47 30 Q49 30 49 27 Z" fill="#f5b82e"/>'
+    + '<g transform="translate(19 -6) scale(.72)"><path d="M8 9 Q4 18 9 25 Q18 29 27 25 Q32 18 28 9 Z" fill="#c97d2a" stroke="#8a5216" stroke-width="1.6"/>'
+    + '<rect x="6" y="5" width="24" height="5.5" rx="2.7" fill="#a8641e" stroke="#8a5216" stroke-width="1.4"/>'
+    + '<path d="M9 6 Q11 2 18 2.5 Q25 2 27 6 Q25 9 24 13 Q23 15 22 13 Q21 9 18 9 Q14 9 13 12 Q12 14.5 11 12 Q10 9 9 6 Z" fill="#f5b82e"/></g>',
+});
+
+export const WEEK_CAP_SVG = weekPlanner('week-cap', {
+  page: '#f0f8ff', edge: '#2b3a67', header: '#5bb0ea',
+  rows: ['#e2343f', '#ffd84d', '#5bb0ea', '#3d9a4a', '#e8384f', '#2b3a67'],
+  topper: '<path d="M12 22 Q11 5 28 2 Q42 0 47 8 Q51 15 46 18 Q44 13 40 13 Q43 18 43 22 Q28 19 12 22 Z" fill="#fff" stroke="#9fb3c8" stroke-width="1.6" stroke-linejoin="round"/>',
+});
+
+export const WEEK_BOW_SVG = weekPlanner('week-bow', {
+  page: '#fff4f9', edge: '#c2337a', header: '#ff5fa2',
+  rows: ['#e2343f', '#f08a24', '#f2c14e', '#3d9a4a', '#2b6fd6', '#7b3fc4'],
+  topper: `<g transform="translate(-16 -7) scale(1.5)">${bowTie(32, 13, '#7b3fc4', '#4a2380', '#fff')}</g>`,
+});

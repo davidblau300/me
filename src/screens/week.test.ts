@@ -1,6 +1,8 @@
 import { mountWeek, WEEK_DAY_CHECK_MS } from './week';
 import { WEEK_KEY, loadWeek, saveWeek } from '../storage/weekStore';
 import { COPY } from '../ui/copy';
+import { savePrefs } from '../storage/prefsStore';
+import { DEFAULT_PREFS } from '../prefs/prefs';
 
 let root: HTMLElement;
 let screen: { stop(): void };
@@ -70,6 +72,13 @@ describe('mountWeek', () => {
     expect([...root.querySelectorAll('.day-tab')].map((node) => node.textContent)).toEqual(['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת']);
     expect(root.querySelector('.day-tab.on')?.textContent).toBe('שלישי');
     expect(root.querySelector('.schedule-empty')?.textContent).toBe(COPY.weekEmpty);
+  });
+
+  it('shows the chosen style\'s own planner', () => {
+    savePrefs(localStorage, { ...DEFAULT_PREFS, cast: 'pooh' });
+    start();
+
+    expect(root.querySelector('.week-theme .mascot svg.week-honey')).not.toBeNull();
   });
 
   it('adds to the chosen day, in time order, and saves it', () => {
